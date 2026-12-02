@@ -112,6 +112,7 @@ function Slider({
   value,
   onChange,
   label,
+  valueText,
   disabled = false,
   step = 1,
   inputRef,
@@ -120,6 +121,7 @@ function Slider({
   value: number;
   onChange?: (value: number) => void;
   label: string;
+  valueText?: string;
   disabled?: boolean;
   step?: number;
   inputRef?: (node: HTMLInputElement | null) => void;
@@ -166,7 +168,7 @@ function Slider({
       step={1}
       value={value}
       aria-label={label}
-      aria-valuetext={`${value}%`}
+      aria-valuetext={valueText ?? `${value}%`}
       disabled={disabled}
       style={{ "--fill": `${value}%` } as CSSProperties}
       onChange={(event) => onChange?.(Number(event.target.value))}
@@ -280,13 +282,13 @@ function LightStage({
       style={{ "--ambient": ambient } as CSSProperties}
       onMouseLeave={() => onHover(null)}
     >
-      <span className="stage-label">桌面光图</span>
+      <span className="stage-label">显示器布局</span>
       <span className="stage-note" aria-hidden="true">
         {active
           ? active.brightness === null
             ? `${monitorName(active)} · 不可控`
             : `${monitorName(active)} · ${monitorValue(active, values)}%`
-          : "按实际排布"}
+          : "点选屏幕调节"}
       </span>
       <span className="stage-ambient" aria-hidden="true" />
       <span className="stage-floor" aria-hidden="true" />
@@ -355,19 +357,6 @@ function hotkeyKeys(accelerator: string) {
     if (key === "Down") return "↓";
     return key;
   });
-}
-
-function MonitorSwatch({ level, stale }: { level: number; stale?: boolean }) {
-  return (
-    <span
-      className={`monitor-swatch ${stale ? "is-stale" : ""}`}
-      style={{ "--level": level } as CSSProperties}
-      aria-hidden="true"
-    >
-      <span className="swatch-fill" />
-      <span className="swatch-sheen" />
-    </span>
-  );
 }
 
 function App() {
@@ -727,6 +716,7 @@ function App() {
     const max = Math.max(...list);
     return {
       mixed: min !== max,
+      min, max,
       value: Math.round(
         list.reduce((sum, value) => sum + value, 0) / list.length,
       ),
@@ -737,7 +727,7 @@ function App() {
     setSelectedId(id);
     document.getElementById(`monitor-row-${id}`)?.scrollIntoView({
       block: "nearest",
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
     sliderRefs.current.get(id)?.focus({ preventScroll: true });
   }, []);
@@ -848,25 +838,25 @@ function App() {
             onHover={setHoveredId}
           />
 
-          {master && (
+          {master && monitors.length > 1 && (
             <section className="master-strip" aria-label="全部显示器">
               <div className="master-copy">
-                <span className="master-title">全部显示器</span>
+                <span className="master-title">{unavailable > 0 ? "可调显示器" : "全部显示器"}</span>
                 <span className="master-sub">
                   {master.mixed
-                    ? "亮度不一致 · 拖动同步"
-                    : `${available.length} 台已同步`}
+                    ? "拖动统一亮度"
+                    : `${available.length} 台亮度一致`}
                 </span>
               </div>
               <div className={`master-readout ${master.mixed ? "mixed" : ""}`}>
-                <span className="master-value">{master.value}</span>
+                <span className="master-value" title={master.mixed ? "各显示器当前亮度范围" : "当前亮度"}>{master.mixed ? `${master.min}–${master.max}` : master.value}</span>
                 <span className="master-unit">%</span>
-                {master.mixed && <span className="master-flag">混合</span>}
               </div>
               <Slider
                 value={master.value}
                 onChange={setAll}
-                label="全部显示器亮度"
+                label={unavailable > 0 ? "可调显示器亮度" : "全部显示器亮度"}
+                valueText={master.mixed ? `当前各屏 ${master.min}% 至 ${master.max}%，调节后统一为滑块所示亮度` : `${master.value}%`}
                 step={step}
               />
             </section>
@@ -891,10 +881,9 @@ function App() {
                     <span className="row-index" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <MonitorSwatch level={value / 100} stale={!known} />
                     <div className="monitor-title">
                       <span className="monitor-name">
-                        {monitorName(monitor)}
+                        <span className="monitor-label" title={monitorName(monitor)}>{monitorName(monitor)}</span>
                         {monitor.primary && (
                           <span className="primary-tag">主屏</span>
                         )}

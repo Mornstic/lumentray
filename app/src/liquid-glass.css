@@ -1,0 +1,156 @@
+:root {
+  --liquid-fill: rgb(255 255 255 / .47);
+  --liquid-fill-hover: rgb(255 255 255 / .48);
+  --liquid-edge: rgb(255 255 255 / .96);
+  --liquid-inner: rgb(255 255 255 / .48);
+  --liquid-shade: rgb(65 86 120 / .2);
+  --liquid-shadow: rgb(33 56 90 / .16);
+  --liquid-flare: rgb(255 255 255 / .85);
+  --liquid-prism: rgb(155 194 240 / .4);
+  --shell-reflect: rgb(255 255 255 / .58);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --liquid-fill: rgb(219 235 255 / .075);
+  --liquid-fill-hover: rgb(219 235 255 / .13);
+  --liquid-edge: rgb(255 255 255 / .36);
+  --liquid-inner: rgb(234 244 255 / .12);
+  --liquid-shade: rgb(0 9 24 / .5);
+  --liquid-shadow: rgb(0 5 16 / .34);
+  --liquid-flare: rgb(255 255 255 / .23);
+  --liquid-prism: rgb(153 198 252 / .22);
+  --shell-reflect: rgb(232 244 255 / .10);
+} }
+
+/* Optical surfaces are small. Content, artwork and exact readouts are unfiltered. */
+:root { --glass-x: 22%; --glass-y: 0%; }
+:is(.seg-thumb, .segment-thumb) {
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    radial-gradient(90% 150% at var(--glass-x) var(--glass-y), var(--liquid-flare), transparent 66%),
+    linear-gradient(165deg, rgb(255 255 255 / .1), transparent 45%, var(--liquid-prism) 160%),
+    var(--liquid-fill);
+  box-shadow:
+    inset 0 1px 0 var(--liquid-edge),
+    inset 1px 0 0 var(--liquid-inner),
+    inset 0 -1px 0 var(--liquid-inner),
+    inset 0 -3px 5px -4px var(--liquid-shade),
+    0 2px 5px var(--liquid-shadow), 0 0 0 .5px var(--liquid-shade);
+  backdrop-filter: blur(2px) saturate(1.35);
+}
+:is(.seg-thumb, .segment-thumb, .osd-pill)[data-glass-lens="ready"] {
+  backdrop-filter: blur(1.5px) saturate(1.3) var(--lens-filter);
+}
+:is(.seg-thumb, .segment-thumb)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 160deg at var(--glass-x) 50%, transparent, var(--liquid-edge) 22%, transparent 40%, var(--liquid-prism) 55%, transparent 72%, var(--liquid-edge) 90%, transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+:is(.icon-btn, .back-btn, .icon-button) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(100% 100% at var(--glass-x) var(--glass-y), var(--liquid-flare), transparent 78%),
+    var(--liquid-fill);
+  border: 1px solid var(--liquid-inner);
+  box-shadow:
+    inset 0 1px 0 var(--liquid-edge),
+    inset 0 -1px 0 var(--liquid-inner),
+    0 2px 6px var(--liquid-shadow);
+}
+:is(.icon-btn, .back-btn, .icon-button)::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  box-shadow: inset 0 -2px 3px -2px var(--liquid-prism);
+  background: linear-gradient(135deg, transparent 42%, rgb(255 255 255 / .07) 52%, transparent 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+html :is(.icon-btn, .back-btn, .icon-button):hover {
+  background:
+    radial-gradient(100% 100% at var(--glass-x) var(--glass-y), var(--liquid-flare), transparent 78%),
+    var(--liquid-fill-hover);
+}
+:is(.icon-btn, .back-btn, .icon-button):active {
+  box-shadow: inset 0 1px 3px var(--liquid-shade), 0 0 0 1px var(--liquid-inner);
+}
+.osd-pill {
+  border-color: rgb(233 244 255 / .34);
+  background:
+    radial-gradient(110% 160% at var(--glass-x) var(--glass-y), rgb(232 245 255 / .2), transparent 62%),
+    linear-gradient(170deg, rgb(75 91 117 / .18), transparent 48%, rgb(125 164 220 / .09)),
+    rgb(22 29 40 / .9);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .34),
+    inset 1px 0 0 rgb(230 241 255 / .14),
+    inset 0 -1px 0 rgb(235 245 255 / .25),
+    0 12px 24px rgb(0 5 16 / .3);
+}
+.osd-pill::after {
+  inset: 0;
+  padding: 1px;
+  background: conic-gradient(from 160deg, rgb(235 245 255 / .18), transparent 18%, rgb(255 255 255 / .4) 32%, transparent 46%, rgb(168 209 255 / .33) 58%, transparent 78%, rgb(255 255 255 / .32) 94%, rgb(235 245 255 / .18));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(.seg-thumb, .segment-thumb, .osd-pill)[data-glass-lens],
+  :is(.seg-thumb, .segment-thumb) { backdrop-filter: none; }
+  :is(.seg-thumb, .segment-thumb)::before, .osd-pill::after { display: none; }
+  .osd-pill { background:rgb(22 29 40); backdrop-filter:none; }
+}
+@media (forced-colors: active) {
+  :is(.seg-thumb, .segment-thumb)::before,
+  :is(.icon-btn, .back-btn, .icon-button)::before,
+  .osd-pill::after { display: none; }
+  :is(.icon-btn, .back-btn, .icon-button), .osd-pill { background: ButtonFace; border: 1px solid ButtonText; box-shadow: none; backdrop-filter: none; }
+  html :is(.icon-btn, .back-btn, .icon-button):hover { color: HighlightText; background: Highlight; }
+}
+
+:is(.flyout, .settings) {
+  isolation: isolate;
+  background:
+    radial-gradient(115% 65% at var(--glass-x, 18%) var(--glass-y, 0%), var(--shell-reflect), transparent 74%) padding-box,
+    radial-gradient(120% 76% at 84% 108%, var(--shell-wash-2), transparent 58%) padding-box,
+    linear-gradient(var(--shell-tint), var(--shell-tint)) padding-box;
+  border-color: var(--liquid-inner);
+  box-shadow: inset 0 1px 0 var(--liquid-edge), inset 0 -1px 0 var(--liquid-inner), var(--shadow-shell);
+}
+:is(.flyout, .settings)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 165deg at 45% 48%, var(--liquid-inner), transparent 14%, var(--liquid-edge) 31%, transparent 47%, var(--liquid-prism) 57%, transparent 75%, var(--liquid-edge) 94%, var(--liquid-inner));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+.nav-item.active {
+  background: radial-gradient(140% 200% at var(--glass-x, 20%) 0%, var(--liquid-flare), transparent 65%), var(--liquid-fill);
+  border-color: var(--liquid-inner);
+  box-shadow: inset 0 1px 0 var(--liquid-edge), 0 2px 5px var(--liquid-shadow);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(.flyout, .settings) { background: var(--shell-tint); }
+  :is(.flyout, .settings)::after { display: none; }
+}
+@media (forced-colors: active) {
+  :is(.flyout, .settings), .nav-item.active { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  :is(.flyout, .settings)::after { display: none; }
+}
+
+@media (forced-colors: active) {
+  :is(.seg-thumb, .segment-thumb)[data-glass-lens], :is(.seg-thumb, .segment-thumb) { backdrop-filter:none; }
+}

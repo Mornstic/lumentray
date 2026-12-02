@@ -19,19 +19,19 @@ type Phase = "in" | "out";
 function syncLabel(state: OsdState) {
   if (state.percent === null) {
     return state.synced > 0
-      ? `此屏无响应 · ${state.synced} 台已同步`
+      ? `此屏无响应 · ${state.synced} 台已调节`
       : "此屏暂无响应";
   }
   if (state.reachable <= 1) {
-    return state.synced > 0 ? "已应用" : "显示器未响应";
+    return state.synced > 0 ? "已调节" : "显示器未响应";
   }
   if (state.synced >= state.reachable) {
-    return `全部 ${state.reachable} 台同步`;
+    return `已调节 ${state.reachable} 台显示器`;
   }
   if (state.synced === 0) {
     return "显示器未响应";
   }
-  return `${state.synced}/${state.reachable} 台已同步`;
+  return `${state.synced}/${state.reachable} 台已调节`;
 }
 
 function errorState(state: OsdState) {
@@ -80,11 +80,7 @@ export default function Osd() {
           </span>
           <div className="osd-meta">
             <div className="osd-title">
-              <span className="osd-index">
-                {String(state.index).padStart(2, "0")}
-              </span>
-              <span className="osd-name">{state.name}</span>
-              {state.primary && <span className="osd-primary">主屏</span>}
+              <span className="osd-name" title={state.name}>{state.name}</span>
             </div>
             <div className={`osd-sub${errorState(state) ? " is-error" : ""}`}>
               {syncLabel(state)}

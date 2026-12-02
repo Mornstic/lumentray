@@ -31,7 +31,7 @@ New-Item -ItemType Directory -Path $releaseDir | Out-Null
 $setupName = "LumenTray_${Version}_${Arch}-setup.exe"
 $zipName = "LumenTray_${Version}_${Arch}-portable.zip"
 Copy-Item $setup.FullName (Join-Path $releaseDir $setupName)
-Compress-Archive -Path $exe -DestinationPath (Join-Path $releaseDir $zipName) -CompressionLevel Optimal
+Compress-Archive -Path $exe, (Join-Path $root "LICENSE"), (Join-Path $root "app\src\assets\fonts\OFL-*.txt") -DestinationPath (Join-Path $releaseDir $zipName) -CompressionLevel Optimal
 
 $lines = Get-ChildItem $releaseDir -File |
   Sort-Object Name |

@@ -4,6 +4,8 @@ import App from "./App";
 import Osd from "./Osd";
 import Settings from "./Settings";
 import "./theme.css";
+import "./liquid-glass.css";
+import "./liquid-glass.js";
 
 const view = new URLSearchParams(window.location.search).get("view");
 

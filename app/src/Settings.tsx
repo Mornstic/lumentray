@@ -96,37 +96,27 @@ function setGlassAlpha(percent: number) {
 
 const PAGE_META: Record<
   Page,
-  { title: string; hint: string; eyebrow: string; index: string }
+  { title: string; hint: string }
 > = {
   general: {
     title: "通用",
     hint: "启动、外观与键盘调节。",
-    eyebrow: "General",
-    index: "01",
   },
   hotkeys: {
     title: "快捷键",
     hint: "在任何窗口下调整所有显示器的亮度。",
-    eyebrow: "Shortcuts",
-    index: "02",
   },
   monitors: {
     title: "显示器",
     hint: "当前连接的显示器与 DDC/CI 状态。",
-    eyebrow: "Displays",
-    index: "03",
   },
   diagnostics: {
     title: "诊断",
     hint: "环境、快捷键注册与最近的运行日志。",
-    eyebrow: "Diagnostics",
-    index: "04",
   },
   about: {
     title: "关于",
     hint: "版本、配置位置与数据边界。",
-    eyebrow: "About",
-    index: "05",
   },
 };
 
@@ -908,12 +898,6 @@ function Settings() {
           <header className="page-head">
             <div className="page-title-row">
               <h2 className="page-title">{PAGE_META[page].title}</h2>
-              <div className="page-meta">
-                <span className="page-eyebrow">{PAGE_META[page].eyebrow}</span>
-                <span className="page-index">
-                  {PAGE_META[page].index} / 05
-                </span>
-              </div>
             </div>
             <p className="page-hint">{PAGE_META[page].hint}</p>
           </header>

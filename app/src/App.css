@@ -3,6 +3,7 @@ body:has(.flyout) {
 }
 
 .flyout {
+  backdrop-filter: blur(24px) saturate(1.15);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -122,7 +123,7 @@ html[data-flyout="in"] .flyout {
 
 .titlebar-actions {
   display: flex;
-  gap: 1px;
+  gap: 6px;
   align-items: center;
   margin-left: auto;
 }
@@ -179,7 +180,7 @@ html[data-flyout="in"] .flyout {
 
 .light-stage {
   position: relative;
-  height: 176px;
+  height: 142px;
   margin-top: 8px;
   overflow: hidden;
   background:
@@ -229,7 +230,7 @@ html[data-flyout="in"] .flyout {
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: rgba(245, 239, 229, 0.5);
+  color: var(--stage-text-dim);
 }
 
 .stage-note {
@@ -241,7 +242,7 @@ html[data-flyout="in"] .flyout {
   overflow: hidden;
   font-size: 10.5px;
   letter-spacing: 0.015em;
-  color: rgba(245, 239, 229, 0.36);
+  color: var(--stage-text-dim);
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: color var(--dur-fast) ease;
@@ -432,21 +433,17 @@ html[data-flyout="in"] .pane-fill {
   align-items: center;
   padding: 12px 16px 6px;
   margin-top: 13px;
-  background:
-    var(--sheen-soft) padding-box,
-    linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
-    var(--rim-card) border-box;
-  border: 1px solid transparent;
+
+  background: var(--surface-raised);
+
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   transition: border-color var(--dur-fast) ease;
 }
 
 .master-strip:hover {
-  background:
-    var(--sheen-soft) padding-box,
-    linear-gradient(var(--surface-hover), var(--surface-hover)) padding-box,
-    var(--rim-card) border-box;
+  background: var(--surface-hover);
 }
 
 .master-copy {
@@ -533,11 +530,10 @@ html[data-flyout="in"] .pane-fill {
 .monitor-group {
   margin-top: 12px;
   overflow: hidden;
-  background:
-    var(--sheen) padding-box,
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--rim-card) border-box;
-  border: 1px solid transparent;
+
+  background: var(--surface);
+
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
@@ -865,9 +861,9 @@ html[data-flyout="in"] .pane-fill {
     var(--track) var(--fill) 100%
   );
   border-radius: 3px;
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.08);
+
+
+  box-shadow: none;
 }
 
 .slider::-webkit-slider-thumb {
@@ -878,12 +874,12 @@ html[data-flyout="in"] .pane-fill {
   background: var(--thumb-bg);
   border: 1px solid var(--thumb-ring);
   border-radius: 50%;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.24),
-    0 2px 7px rgba(0, 0, 0, 0.16);
+
   transition:
     transform var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) ease;
+
+  box-shadow: 0 2px 5px rgba(20, 30, 45, .22);
 }
 
 .slider:hover::-webkit-slider-thumb {
@@ -980,7 +976,7 @@ html[data-flyout="in"] .pane-fill {
 }
 
 .skeleton-stage {
-  height: 176px;
+  height: 142px;
   background: var(--stage-bg);
   opacity: 0.5;
 }
@@ -1010,7 +1006,7 @@ html[data-flyout="in"] .pane-fill {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 176px;
+  height: 142px;
   margin-bottom: 12px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 30%),
@@ -1224,3 +1220,16 @@ html[data-flyout="in"] .pane-fill {
     box-shadow: none;
   }
 }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .flyout { backdrop-filter: none; }
+}
+
+.monitor-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.master-readout.mixed .master-value { font-size:24px; letter-spacing:-.03em; }

@@ -37,7 +37,7 @@
     "Microsoft YaHei", system-ui, sans-serif;
   font-family: var(--font-text);
 
-  --radius-shell: 22px;
+  --radius-shell: 24px;
   --radius-card: 14px;
   --radius-control: 9px;
   --radius-small: 7px;
@@ -76,34 +76,34 @@
   --dur-fast: 120ms;
   --dur-base: 190ms;
 
-  --text: #2a231b;
-  --text-secondary: #6a5e50;
-  --text-tertiary: #74695b;
+  --text: #252c38;
+  --text-secondary: #535e6e;
+  --text-tertiary: #606d7e;
 
   --glass-alpha: 0.95;
-  --shell-tint: rgba(244, 238, 228, var(--glass-alpha));
-  --shell-wash-1: rgba(255, 245, 224, 0.55);
-  --shell-wash-2: rgba(216, 175, 121, 0.16);
+  --shell-tint: rgba(237, 243, 250, var(--glass-alpha));
+  --shell-wash-1: rgba(255, 255, 255, 0.42);
+  --shell-wash-2: rgba(149, 179, 218, 0.09);
   --shell-border: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.85) 0%,
-    rgba(96, 72, 44, 0.12) 26%,
-    rgba(96, 72, 44, 0.16) 55%,
+    rgba(65, 87, 117, 0.12) 26%,
+    rgba(65, 87, 117, 0.16) 55%,
     rgba(255, 255, 255, 0.5) 82%,
     rgba(255, 255, 255, 0.8) 100%
   );
 
-  --surface: rgba(255, 255, 255, 0.6);
-  --surface-raised: rgba(255, 255, 255, 0.72);
-  --surface-hover: rgba(255, 255, 255, 0.85);
-  --surface-sunken: rgba(70, 50, 25, 0.06);
-  --hairline: rgba(70, 50, 25, 0.14);
-  --hairline-soft: rgba(70, 50, 25, 0.08);
+  --surface: rgba(255, 255, 255, 0.30);
+  --surface-raised: rgba(255, 255, 255, 0.66);
+  --surface-hover: rgba(255, 255, 255, 0.68);
+  --surface-sunken: rgba(65, 87, 117, 0.06);
+  --hairline: rgba(65, 87, 117, 0.14);
+  --hairline-soft: rgba(65, 87, 117, 0.08);
   --rim-card: linear-gradient(
     160deg,
     rgba(255, 255, 255, 0.9) 0%,
-    rgba(70, 50, 25, 0.1) 28%,
-    rgba(70, 50, 25, 0.07) 64%,
+    rgba(65, 87, 117, 0.1) 28%,
+    rgba(65, 87, 117, 0.07) 64%,
     rgba(255, 255, 255, 0.55) 100%
   );
   --sheen: linear-gradient(
@@ -117,9 +117,9 @@
     rgba(255, 255, 255, 0.4) 0%,
     rgba(255, 255, 255, 0) 60%
   );
-  --shadow-control: 0 1px 2px rgba(58, 38, 16, 0.07);
-  --shadow-card: 0 1px 2px rgba(58, 38, 16, 0.06), 0 10px 24px rgba(58, 38, 16, 0.07);
-  --track: rgba(70, 50, 25, 0.18);
+  --shadow-control: 0 1px 2px rgba(34, 54, 81, 0.07);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --track: rgba(65, 87, 117, 0.18);
 
   --accent: #b17234;
   --accent-bright: #d59a58;
@@ -128,13 +128,7 @@
   --accent-glow: rgba(226, 164, 92, 0.26);
   --fill-from: #a76d31;
   --fill-to: #dca55f;
-  --thumb-bg: radial-gradient(
-    circle at 34% 28%,
-    #ffffff 0%,
-    #fffaf1 42%,
-    #f7e8d2 78%,
-    #e8cbaa 100%
-  );
+  --thumb-bg: linear-gradient(150deg, #ffffff, #e5edf8);
   --thumb-ring: rgba(255, 255, 255, 0.85);
   --focus-ring: #8a5a26;
   --success: #2f7a4f;
@@ -145,60 +139,60 @@
   --stage-floor: #111318;
   --screen-bg: #15171c;
   --screen-edge: rgba(255, 235, 205, 0.14);
-  --stage-text: #f5efe5;
+  --stage-text: #f1f4f8;
   --stage-text-dim: #a8a196;
   --glow-rgb: 255 208 150;
 
   --shadow-shell:
-    0 12px 28px rgba(58, 38, 16, 0.16), 0 3px 10px rgba(58, 38, 16, 0.1);
+    0 12px 28px rgba(34, 54, 81, 0.16), 0 3px 10px rgba(34, 54, 81, 0.1);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #f5efe5;
-    --text-secondary: #bbb2a4;
-    --text-tertiary: #a0988b;
+    --text: #f1f4f8;
+    --text-secondary: #c3ccd8;
+    --text-tertiary: #a1adbd;
 
-    --shell-tint: rgba(16, 15, 17, var(--glass-alpha));
-    --shell-wash-1: rgba(255, 228, 188, 0.085);
-    --shell-wash-2: rgba(255, 176, 116, 0.06);
+    --shell-tint: rgba(27, 33, 44, var(--glass-alpha));
+    --shell-wash-1: rgba(218, 232, 255, 0.06);
+    --shell-wash-2: rgba(155, 190, 241, 0.035);
     --shell-border: linear-gradient(
       145deg,
-      rgba(255, 246, 232, 0.36) 0%,
-      rgba(255, 236, 208, 0.055) 24%,
-      rgba(255, 236, 208, 0.03) 52%,
-      rgba(255, 236, 208, 0.05) 76%,
-      rgba(255, 246, 232, 0.24) 100%
+      rgba(240, 246, 255, 0.36) 0%,
+      rgba(220, 232, 250, 0.055) 24%,
+      rgba(220, 232, 250, 0.03) 52%,
+      rgba(220, 232, 250, 0.05) 76%,
+      rgba(240, 246, 255, 0.24) 100%
     );
 
     --surface: rgba(255, 255, 255, 0.075);
     --surface-raised: rgba(255, 255, 255, 0.1);
     --surface-hover: rgba(255, 255, 255, 0.125);
     --surface-sunken: rgba(0, 0, 0, 0.28);
-    --hairline: rgba(255, 236, 208, 0.12);
-    --hairline-soft: rgba(255, 236, 208, 0.07);
+    --hairline: rgba(220, 232, 250, 0.12);
+    --hairline-soft: rgba(220, 232, 250, 0.07);
     --rim-card: linear-gradient(
       160deg,
-      rgba(255, 246, 232, 0.2) 0%,
-      rgba(255, 236, 208, 0.055) 30%,
-      rgba(255, 236, 208, 0.04) 64%,
-      rgba(255, 246, 232, 0.1) 100%
+      rgba(240, 246, 255, 0.2) 0%,
+      rgba(220, 232, 250, 0.055) 30%,
+      rgba(220, 232, 250, 0.04) 64%,
+      rgba(240, 246, 255, 0.1) 100%
     );
     --sheen: linear-gradient(
       180deg,
-      rgba(255, 240, 216, 0.075) 0%,
-      rgba(255, 240, 216, 0.02) 24%,
-      rgba(255, 240, 216, 0) 52%
+      rgba(230, 239, 255, 0.075) 0%,
+      rgba(230, 239, 255, 0.02) 24%,
+      rgba(230, 239, 255, 0) 52%
     );
     --sheen-soft: linear-gradient(
       180deg,
-      rgba(255, 240, 216, 0.055) 0%,
-      rgba(255, 240, 216, 0) 62%
+      rgba(230, 239, 255, 0.055) 0%,
+      rgba(230, 239, 255, 0) 62%
     );
     --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.18);
-    --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.12), 0 12px 30px rgba(0, 0, 0, 0.12);
-    --track: rgba(255, 236, 210, 0.16);
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --track: rgba(230, 239, 255, 0.16);
 
     --accent: #f0c58e;
     --accent-bright: #ffdcae;
@@ -207,13 +201,7 @@
     --accent-glow: rgba(255, 201, 142, 0.32);
     --fill-from: #a9703b;
     --fill-to: #ffd8a2;
-    --thumb-bg: radial-gradient(
-      circle at 34% 28%,
-      #ffffff 0%,
-      #fff9ee 34%,
-      #ffe4bd 82%,
-      #e6b57a 100%
-    );
+    --thumb-bg: linear-gradient(150deg, #ffffff, #e5edf8);
     --thumb-ring: rgba(255, 255, 255, 0.55);
     --focus-ring: #ffd8a8;
     --success: #7bcf9f;
@@ -236,13 +224,13 @@
 /* The OS setting wins over the app preference. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --shell-tint: rgba(247, 242, 234, 0.985);
+    --shell-tint: rgb(237, 243, 250);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   :root {
-    --shell-tint: rgba(21, 20, 22, 0.985);
+    --shell-tint: rgb(27, 33, 44);
   }
 }
 
