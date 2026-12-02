@@ -382,13 +382,26 @@ mod tests {
         if let Some(parent) = path.parent()
             && let Ok(entries) = fs::read_dir(parent)
         {
+            let corrupt_prefix =
+                format!("{}.corrupt-", path.file_name().unwrap().to_string_lossy());
             for entry in entries.flatten() {
                 let name = entry.file_name().to_string_lossy().to_string();
-                if name.contains("lumentray-settings-test") && name.contains("corrupt") {
+                if name.starts_with(&corrupt_prefix) {
                     let _ = fs::remove_file(entry.path());
                 }
             }
         }
+    }
+
+    #[test]
+    fn cleanup_preserves_another_tests_live_file() {
+        let path = temporary_path("cleanup");
+        let other = temporary_path("corrupt-neighbor");
+        cleanup(&other);
+        fs::write(&other, "another test is still using this file").unwrap();
+        cleanup(&path);
+        assert!(other.exists());
+        cleanup(&other);
     }
 
     #[test]
