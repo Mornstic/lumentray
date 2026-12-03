@@ -4,6 +4,8 @@ LumenTray 的视觉方向是 **Light Desk**：一块中性石墨玻璃，上面�
 
 相关文档：[架构](architecture.md) · [README](../README.md)
 
+2026-12-03 精修发布（0.1.4）：当前表面值以 `app/src/liquid-glass.css` 为准。浅色外壳为 `rgb(246 247 249 / var(--glass-alpha))`，深色为 `rgb(30 33 38 / var(--glass-alpha))`；设置阅读面为稳定实色，导航占 164px。早期章节的颜色和尺寸表保留设计沿革；本轮实际效果、范围和验证见[发行说明](../.github/release-notes/v0.1.4.md)。
+
 ## 1. 设计立场
 
 LumenTray 是一个两秒内完成“开窗—拖亮度—关窗”的工具，属于 Operate 场景。设计目标按优先级排列：
